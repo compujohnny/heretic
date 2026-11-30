@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "deepseek-v4.1-flash-1017",
+    "repo_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+    "sha": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+    "export_strategy": "adapter",
+    "note": "Hyper-Connections + FP8; export_strategy=adapter per tests/deepseek-v4"
+  },
+  {
+    "slug": "qwen3.8-27b",
+    "repo_id": "Qwen/Qwen3.8-27B",
+    "sha": "37561816e66b5b9153b1b64c10968c18c1e6f4a0",
+    "export_strategy": "merge",
+    "note": "Dense hybrid attention + GatedDeltaNet; fits bf16 on Colab G4 96GB or 4-bit on 24GB"
+  },
+  {
+    "slug": "qwen3.8-flash-next",
+    "repo_id": "Qwen/Qwen3.8-Flash-Next",
+    "sha": "812d96e10a0dd82b69d749e68693698cf6c36daa",
+    "export_strategy": "adapter",
+    "note": "Qwen4-Exp flattened multi-stream residual + shared_expert.down_proj"
+  },
+  {
+    "slug": "glm-5.3-flash",
+    "repo_id": "zai-org/GLM-5.3-Flash",
+    "sha": "46a050bec13002ad29ee795c16e61cf4fa3c4a9c",
+    "export_strategy": "adapter",
+    "note": "Hyper-Connections 4D residual streams + shared_experts.down_proj"
+  },
+  {
+    "slug": "gemma-4-31b-it",
+    "repo_id": "google/gemma-4-31B-it",
+    "sha": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "export_strategy": "merge",
+    "note": "Multimodal AutoModelForImageTextToText; fits bf16 on Colab G4 96GB"
+  }
+]

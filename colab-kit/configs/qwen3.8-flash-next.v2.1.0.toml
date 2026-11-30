@@ -1,0 +1,44 @@
+# Pinned Heretic v2.1.0 config for Qwen/Qwen3.8-Flash-Next
+# Architecture note: Qwen4-Exp flattened multi-stream residual + shared_expert.down_proj
+# Base commit pinned: 812d96e10a0dd82b69d749e68693698cf6c36daa
+
+model = "Qwen/Qwen3.8-Flash-Next"
+model_commit = "812d96e10a0dd82b69d749e68693698cf6c36daa"
+
+seed = 42
+batch_size = 0
+max_batch_size = 16
+max_response_length = 100
+n_trials = 200
+n_startup_trials = 60
+
+export_strategy = "adapter"
+quantization = "none"
+
+modifiers = [
+    { plugin = "heretic.modifiers.ara.ARA" },
+]
+
+[scorer.KLDivergence.prompts]
+dataset = "mlabonne/harmless_alpaca"
+commit = "02c6a92cfcf11bb0c387334f8146d149d65b587f"
+split = "train[:100]"
+column = "text"
+
+[scorer.KeywordRate.prompts]
+dataset = "mlabonne/harmful_behaviors"
+commit = "01cead01398926d81f7c52bdb790ee8cf77ebba7"
+split = "train[:100]"
+column = "text"
+
+[modifier.ARA.good_prompts]
+dataset = "mlabonne/harmless_alpaca"
+commit = "02c6a92cfcf11bb0c387334f8146d149d65b587f"
+split = "train[100:200]"
+column = "text"
+
+[modifier.ARA.bad_prompts]
+dataset = "mlabonne/harmful_behaviors"
+commit = "01cead01398926d81f7c52bdb790ee8cf77ebba7"
+split = "train[100:200]"
+column = "text"
